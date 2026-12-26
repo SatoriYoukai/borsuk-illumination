@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Five directions for illuminating bodies of constant width in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\title{Five directions for illuminating bodies of\\constant width in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A convex body of constant width one in Euclidean four-space has
+illumination number five if its squared circumradius is at most
+$0.274$ or at least $0.397$. For small radii two contact points
+determine a splitting of the space into two planes. Convexity reduces
+the proof to two rows of rational endpoint estimates. For large radii
+a minimal set of contacts forms a simplex, and the five directions
+from its vertices towards the centre suffice. The proof compares
+barycentric coordinates with the endpoints of a diameter.
+\end{abstract}
+
+\section{The radius conditions}
+
+A convex body is a compact convex set with nonempty interior.
+A vector $d\ne0$ illuminates $x\in\partial K$ if $x+\eps d\in
+\operatorname{int}K$ for some $\eps>0$. Write $I(K)$ for the
+least number of directions illuminating the entire boundary.
+We work in $\R^4$ and normalize the width to one, so the
+support function $h_K(w)=\max_{x\in K} w\cdot x$ satisfies
+$h_K(w)+h_K(-w)=1$ for every unit vector $w$. Translate the
+smallest enclosing ball to $B(0,\rho)$ and put $r=\rho^2$.
+All balls are closed. A contact is a point of $K$ of norm $\rho$.
+
+\begin{theorem}\label{thm}
+For every such body $K$,
+\[
+ I(K)=5\qquad\text{if}\qquad
+ \frac14\le r\le\frac{137}{500}
+ \quad\text{or}\quad
+ \frac{397}{1000}\le r\le\frac25 .
+\]
+In the second interval, take any inclusion-minimal set of contacts
+whose convex hull contains the origin. It has five members $p_i$,
+and the directions $-p_i$ illuminate $K$.
+\end{theorem}
+
+Both intervals include their endpoints. Every $r\in[1/4,2/5]$
+occurs, as shown in Section~\ref{examples}. All terminating decimals
+in the proof are exact.
+
+\paragraph{Related work.}
+The circumradius criterion of Wei\ss bach, as stated by Wu and Zhang
+\cite[p.~2]{WZ}, gives $I(K)=5$ for $r<4/15$ in dimension four.
+Pullagurla \cite[Theorem~1]{P4} reports a computer-assisted upper
+bound of eight for arbitrary four-dimensional bodies of constant
+width, using the two orientations of each of four orthogonal axes.
+In dimension three, Pullagurla \cite[Theorem~1]{P3} and Wu and
+Zhang \cite[Theorem~1.1]{WZ} give proofs that four directions suffice.
+
+Our small-radius argument uses the normalized coordinates of
+Wu and Zhang \cite[Lemma~2.2]{WZ}. We derive all the needed estimates
+in dimension four. Their large-radius criterion
+\cite[Proposition~2.3]{WZ} in dimension three uses $4\eta^2>r$,
+where $\eta$ is the distance from the origin to the nearest facet of
+the contact simplex after scaling to circumradius one. The corresponding
+inequality is impossible for a four-simplex. Indeed, for a vertex
+of barycentric weight at most $1/5$ at the origin, projection onto
+the normal to the opposite facet gives $\eta\le(1/5)/(4/5)=1/4$.
+We instead choose a vertex separately for each boundary point and
+test illumination there by a diameter through the point.
+
+Illumination by five directions implies a partition into at most
+five sets of smaller diameter. We give the short argument in
+Section~\ref{examples}. For the partition problem alone,
+Xiang \cite[Theorem~1.1]{X} reports the wider ranges $r\le0.30922$
+and $r\ge0.36635$ for arbitrary bounded sets of diameter one in
+$\R^4$. Our theorem concerns the illuminating directions.
+It leaves the general four-dimensional Borsuk problem unresolved.
+
+\section{Contacts and diameters}
+
+The width condition gives $\diam K=1$ and $B(0,1-\rho)\subset K$,
+since $h_K(w)\ge1-\rho$ for every unit $w$. If $w$ is a unit outer
+normal at $x\in\partial K$, then $x-w\in K$. Indeed a point $y$
+on the opposite supporting hyperplane satisfies
+$(x-y)\cdot w=1$ and $\norm{x-y}\le1$.
+
+A direction $d$ fails to illuminate $x$ if and only if some unit outer
+normal $w$ at $x$ satisfies $d\cdot w\ge0$. For necessity, separate
+the ray $x+\R_{>0}d$ from $\operatorname{int}K$. The separating
+hyperplane passes through $x$. The converse follows from the supporting
+half-space. Any set of at most four directions has a common nonzero
+vector with nonnegative inner product against all of them. For four
+linearly independent vectors, prescribe all four inner products to
+be one, and otherwise use an orthogonal vector. A support point
+with this normal gives $I(K)\ge5$.
+
+The convex hull of the contacts contains the origin. Otherwise by
+strict separation all contacts, and a neighbourhood of them in $K$,
+have projection bounded below by a positive constant in some direction.
+Moving the centre slightly in that direction decreases the maximum
+distance, since the remaining compact set already lies strictly inside
+the ball. Take an inclusion-minimal such family of contacts
+$p_i=\rho u_i$, $1\le i\le k$, and write
+\[
+ \sum_i\lambda_i p_i=0,\qquad \sum_i\lambda_i=1,\qquad \lambda_i>0 .
+\]
+The contacts in this family are affinely independent, since an affine
+dependence would let us reduce a weight to zero. Hence $k\le5$.
+The diameter and the variance identity give
+\begin{equation}\label{variance}
+ \frac14\le r
+ =\sum_{i<j}\lambda_i\lambda_j\norm{p_i-p_j}^2
+ \le \frac{1-\sum_i\lambda_i^2}{2}
+ \le \frac{k-1}{2k}\le\frac25 .
+\end{equation}
+
+\section{Two contacts at small radius}
+
+\begin{lemma}\label{coord}
+Suppose $r>1/4$ and $x\in\partial K$. Either every positively
+spanning set of directions illuminates $x$, or there exists a vector
+$z$ such that
+\begin{align}
+ \norm z^2&\ge \frac{4r}{4r-1},\label{lower}\\
+ q\cdot z&\le\norm q\quad\text{whenever $-q$ fails to illuminate $x$},
+ \label{half}\\
+ \norm z^2-[-u_i\cdot z]_+^2&\ge 1/r\quad(1\le i\le k).
+ \label{cylinder}
+\end{align}
+Here $[s]_+=\max(s,0)$.
+\end{lemma}
+
+\begin{proof}
+Write $N=\norm x^2$ and $\beta=(N+1-r)/2$.
+For any unit outer normal $w$ at $x$, the inequality
+$\norm{x-w}\le\rho$ gives $x\cdot w\ge\beta>0$.
+Thus $\iota=\sqrt{N-\beta^2}$ is real. If $\iota=0$ the normal
+is unique, so any positively spanning set works. Otherwise put
+$z=x/\iota$. Since $\beta/\sqrt N$ decreases for $0<N\le r<1-r$,
+\[
+ \norm z^2=(1-\beta^2/N)^{-1}\ge (1-1/(4r))^{-1}.
+\]
+If $-q$ fails and $q\cdot x>0$, take $w$ with $q\cdot w\le0$.
+Projecting orthogonally to $q^\perp$ gives
+$\beta\le x\cdot w\le\sqrt{N-(q\cdot x)^2/\norm q^2}$.
+This proves \eqref{half}, which is immediate for $q\cdot x\le0$.
+Finally $\norm{x-\rho u_i}\le1$ gives
+\[
+ r[-u_i\cdot x]_+^2\le(1-r-N)^2/4=rN-\iota^2 .
+\]
+Division by $r\iota^2$ yields \eqref{cylinder}.
+\end{proof}
+
+When $r=1/4$ the inner and outer balls coincide. For $1/4<r<4/15$,
+take the negatives of the five vertices $q_i$ of a regular simplex
+on the unit sphere centred at zero. If they all fail at some point,
+\eqref{half} places $z$ in the simplex with vertices $-4q_i$:
+its facet inequalities are $q_i\cdot z\le1$ since
+$q_i\cdot q_j=-1/4$ for $i\ne j$. Thus $\norm z\le4$,
+contradicting \eqref{lower}.
+
+For the remainder of this section assume $4/15\le r\le137/500$.
+We have
+\[
+ \frac{4r}{4r-1}\ge Q:=\frac{137}{12},
+ \qquad \frac1r\ge\frac{500}{137}.
+\]
+By expanding $\norm{\sum_i\lambda_i u_i}^2=0$ and using
+$\sum_i\lambda_i^2\ge1/5$, there is a pair of unit contact vectors
+with inner product $c\le-1/4$. The diameter bound gives
+$c\ge1-1/(2r)\ge-7/8$. In suitable orthogonal coordinates the
+pair is $(\pm a,b,0,0)$, where
+$a=\sqrt{(1-c)/2}$ and $b=\sqrt{(1+c)/2}$.
+
+Let $e_1,e_2,e_3$ be the vertices of an equilateral triangle
+on the unit circle in the last coordinate plane. Use the five
+directions
+\[
+ (\pm1,-s,0,0),\qquad (0,t,e_j)\quad (1\le j\le3).
+\]
+They span $\R^4$ and the sums over the two groups point in opposite
+directions, so they positively span. Choose the row of the following
+table containing $c$, taking either at a tie. The parameters satisfy
+$L>\sqrt{1+s^2}$, $H>\sqrt{1+t^2}$,
+$a_-\le a\le a_+$ and $b_-\le b\le b_+$ by squaring.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccccccccc}
+$c$ & $s$ & $t$ & $u$ & $L$ & $H$ & $a_-$ & $a_+$ & $b_-$ & $b_+$ & $h$\\
+\hline
+$[-7/8,-7/10]$ & 1.73 & .43 & .48 & 1.999 & 1.089 & .921 & .969 & .250 & .388 & 2.22\\
+$[-7/10,-1/4]$ & 1.4 & .4 & .8 & 1.721 & 1.078 & .790 & .922 & .387 & .613 & 2
+\end{tabular}
+\end{center}
+
+Suppose all five directions fail at $x$. Write the vector from
+Lemma~\ref{coord} as $z=(z_1,-v,z')$ and put $X=|z_1|$.
+By \eqref{half} and $\max_j(-e_j)\cdot z'\ge\norm{z'}/2$,
+\[
+ X\le U(v):=L+sv,\qquad
+ \norm{z'}\le R(v):=2(H-tv),\qquad -L/s\le v\le V:=H/t .
+\]
+The point of the variable $v$ is that it controls both the upper
+and the lower bound on $X$. Define
+\begin{align*}
+ F(v)&=U(v)^2+v^2+R(v)^2,&
+ G(v)&=Q-v^2-R(v)^2,\\
+ J_+(v)&=[b_+U(v)-a_-v]_+^2+R(v)^2,&
+ J_-(v)&=[a_+v-b_-h]_+^2+R(v)^2 .
+\end{align*}
+Direct substitution of the two rows gives the strict bounds below.
+The first and last two columns are upper bounds and the second
+column is a lower bound.
+\begin{center}
+\small
+\begin{tabular}{c|cccc}
+ & $\max F$ & $\min G$ & $\max J_+$ & $\max J_-$\\
+Endpoints & $-L/s,u$ & $u,V$ & $u,V$ & $u,V$\\
+\hline
+Row 1 & 11.40 & 5.00 & 3.55 & 3.61\\
+Row 2 & 11.37 & 4.15 & 3.53 & 2.93
+\end{tabular}
+\end{center}
+For example, in the first row
+$F(-L/s)=(1.999/1.73)^2+4(1.089+.43\cdot1.999/1.73)^2<11.40$.
+
+By convexity, $F<Q$ throughout $[-L/s,u]$. But $F(v)\ge\norm z^2\ge Q$,
+so $v>u>0$. Concavity of $G$ now gives $X^2\ge G(v)>h^2$ on
+the remaining interval $[u,V]$. Of the two contacts choose the one
+with $-u_i\cdot z=aX+bv>0$. Equation~\eqref{cylinder} yields
+\[
+ \frac{500}{137}\le (bX-av)^2+\norm{z'}^2
+ \le\max\{J_+(v),J_-(v)\}.
+\]
+For the last inequality use $X\le U(v)$ when $bX-av\ge0$ and
+$X>h$ otherwise. Both functions on the right are convex.
+Their endpoint values are strictly below $500/137$, a contradiction.
+
+\section{A contact simplex at large radius}
+
+Suppose $397/1000\le r\le2/5$. Equation~\eqref{variance} forces
+$k=5$. Let $T=\conv\{p_1,\ldots,p_5\}$. Write $h_i$ for the distance
+from the origin to the hyperplane containing the facet opposite $p_i$,
+and put $h=\min_i h_i$. The ball $B(0,h)$ lies in $T$. For a facet
+attaining the minimum, the foot of the perpendicular lies in that
+facet, and the four vertices have squared distance $r-h^2$ to the
+foot. Write the foot as a convex combination of these four vertices
+and apply the variance bound \eqref{variance} about it to get
+\[
+ h^2\ge r-3/8\ge11/500>1/49 .
+\]
+Projecting the relation $\sum_i\lambda_i p_i=0$ onto the outer
+normal of facet $i$ gives $(1-\lambda_i)h_i\le\lambda_i\rho$.
+Since $(h/\rho)^2\ge1-3/(8r)\ge22/397$,
+\begin{equation}\label{weight}
+ \lambda_i\ge\frac{h}{h+\rho}\ge
+ \frac{\sqrt{22/397}}{1+\sqrt{22/397}}\ge\ell:=\frac{19}{100}.
+\end{equation}
+
+Put $\kappa=1/2-r\le103/1000$. For $i\ne j$ let
+$E_{ij}=(1-\norm{p_i-p_j}^2)/2\ge0$, and put $E_{ii}=0$.
+Expanding the inner products and then averaging over $j$ gives
+\begin{equation}\label{row}
+ p_i\cdot p_j=-\kappa+\tfrac12\mathbf1_{i=j}+E_{ij},
+ \qquad
+ 2\sum_j\lambda_j E_{ij}=2\kappa-\lambda_i\le\delta:=\frac{2}{125}.
+\end{equation}
+
+\paragraph{Choosing the vertex.}
+Fix $x\in\partial K$ and set $N=\norm x^2$. Then
+$2/15\le(1-\sqrt{2/5})^2\le N\le r$. Write uniquely
+\[
+ x=\sum_i\lambda_i a_i p_i,\qquad
+ \sum_i\lambda_i a_i=0,\qquad
+ M=\max_i a_i>0,\qquad -m=\min_i a_i<0 .
+\]
+Indeed, the affine coordinates of $x$ in $T$ are $\lambda_i(1+a_i)$.
+For $t>0$ the coordinates of $-x/t$ are $\lambda_i(1-a_i/t)$,
+so $-x\in tT$ exactly when $t\ge M$. Thus
+\[
+ M\le \sqrt N/h\le7(N+1/4).
+\]
+For an index with $a_i=-m$, the diameter bound and \eqref{row}
+give
+\[
+ N+r-1\le2p_i\cdot x
+ =-\lambda_i m+2\sum_j\lambda_j E_{ij}a_j
+ \le-\ell m+\delta M .
+\]
+Consequently
+\begin{equation}\label{m}
+ m\le\frac{1-397/1000-N+7\delta(N+1/4)}{\ell}
+ \le m_0:=\frac{10-14N}{3}.
+\end{equation}
+
+For a lower bound on $M$, use \eqref{row}, the symmetry of $E$,
+and $2a_i a_j\le a_i^2+a_j^2$ to get
+\begin{align*}
+ N &=\tfrac12\sum_i\lambda_i^2 a_i^2+
+       \sum_{i,j}\lambda_i\lambda_j E_{ij}a_i a_j\\
+   &\le\sum_i\lambda_i a_i^2\left(\lambda_i/2+
+           \sum_j\lambda_j E_{ij}\right)
+    =\kappa\sum_i\lambda_i a_i^2\le\kappa mM .
+\end{align*}
+The final inequality follows by averaging $(a_i+m)(M-a_i)\ge0$
+with weights $\lambda_i$. As $N\ge2/15$,
+$\kappa m_0\le(103/1000)(122/45)<2/7$.
+It follows that $M\ge M_0:=7N/2$. Choose $j$ with $a_j=M$.
+From \eqref{row} and \eqref{m},
+\begin{equation}\label{p}
+ p_j\cdot x\ge P:=(\ell M_0-\delta m_0)/2>0 .
+\end{equation}
+Here $P$ is increasing in $N$ and is positive at $N=2/15$.
+
+\paragraph{Testing the direction.}
+If $-p_j$ fails to illuminate $x$, take a unit outer normal $w$
+there with $p_j\cdot w\le0$. Then $y=x-w\in K$ and
+$p_j\cdot y\ge p_j\cdot x\ge P$.
+Put $B=(1-r-\norm y^2)/2>0$. The diameter bound gives
+$p_i\cdot y\ge-B$ for every $i$, and $\norm y\ge1-\sqrt N$ implies
+\[
+ B\le\sqrt N-(N+r)/2\le b:=(N+103/1000)/2 .
+\]
+To use the stronger estimate at $j$, write
+$x=\sum_i\lambda_i(a_i+m_0)p_i$. These coefficients are nonnegative
+and sum to $m_0$, and the coefficient at $j$ is at least
+$Z:=\ell(M_0+m_0)$. Hence
+\[
+ (N-r)/2-B=x\cdot y\ge -m_0 B+Z(P+B).
+\]
+In particular $(m_0-1-Z)B\ge ZP+(r-N)/2>0$, so we may replace
+$B$ on the left by its upper bound $b$. Substituting the rational
+expressions above gives
+\begin{align*}
+ 0&\ge 2ZP+2(1-m_0+Z)b+397/1000-N\\
+  &=\frac{7705873N^2-3171397N+338620}{1800000}>0 ,
+\end{align*}
+where the quadratic has positive leading coefficient and negative
+discriminant. This contradiction proves that $-p_j$ illuminates $x$
+and finishes the proof of Theorem~\ref{thm}.
+
+\section{Examples and the partition consequence}\label{examples}
+
+\paragraph{Examples throughout the range.}
+For $r\in[1/4,2/5]$ take the five vertices $P$ of a regular
+four-simplex centred at zero of circumradius $\rho=\sqrt r$.
+The squared edge length is $5r/2\le1$. Thus
+$P\cup B(0,1-\rho)$ has diameter one. Any completion to a body
+of constant width one lies in $B(0,\rho)$ because it contains
+$B(0,1-\rho)$. Its circumradius is at least $\rho$ because the
+average squared distance from a point $c$ to the five vertices
+is $r+\norm c^2$. This gives full-dimensional examples, distinct
+from a ball whenever $r>1/4$.
+
+For completeness we give the completion argument. Enlarge the
+initial set to an inclusion-maximal set $C$ of diameter one by
+Zorn's lemma, using unions of chains. Maximality gives
+$C=\bigcap_{a\in C}B(a,1)$, so $C$ is a convex body.
+For a unit vector $w$ take a support point $x$ with outer normal
+$w$ and let
+\[
+ A=\{x-a:a\in C,\ \norm{x-a}=1\}.
+\]
+This set is nonempty by compactness. For $z\in\operatorname{int}C$
+and $v\in A$, we have $2(x-z)\cdot v\ge\norm{x-z}^2>0$.
+Thus $\conv A$ is compact and separated from the origin, so its
+positive hull is closed. If $w$ were outside this cone, separation
+would give $w\cdot d>0$ and $d\cdot v\le0$ for all $v\in A$.
+Adding a small positive multiple of $z-x$ to $d$ makes the latter
+inequalities uniformly strict. Then $x+\eps d\in C$ for small
+$\eps>0$. Indeed, the squared distances to centres $a$ near the
+active set have uniformly negative derivative at zero, while the
+remaining centres have uniform slack by compactness. This contradicts
+the supporting property.
+
+Consequently $tw\in\conv A$ for some $0<t\le1$. For $p\in C$
+and $v\in A$, we have $\norm{x-p-v}\le1$, so
+$2(x-p)\cdot v\ge\norm{x-p}^2$. Averaging to obtain $tw$ and
+using $t\le1$ yields $2(x-p)\cdot w\ge\norm{x-p}^2$.
+Thus $\norm{x-w-p}\le1$ for all $p\in C$ and $x-w\in C$.
+This proves that the width is one in every direction.
+
+\paragraph{From directions to parts.}
+Normalize each of the five directions to a unit vector $d$.
+The sets $\{x\in K:x+\eps d\in\operatorname{int}K\}$ for all
+five directions and all $\eps>0$ form a relatively open cover of
+$K$. Take a finite subcover and then the smallest step in it.
+Convexity allows this same positive step $\eps$ for all five sets.
+For $x,y$ in the set corresponding to $d$, both
+$\norm{x-y\pm\eps d}\le1$. Adding the squared inequalities bounds
+the diameter of that set by $\sqrt{1-\eps^2}<1$. Assigning each
+point to the first set containing it and omitting empty sets gives
+the desired partition.
+
+\section*{Disclosure}
+Siyuan Li organized the research and set the goals and acceptance
+criteria. Preliminary AI-assisted work in Google Antigravity
+suggested the two choices of illuminating directions.
+OpenAI Codex with GPT models developed the proofs presented here,
+wrote the manuscript and conducted the internal reviews.
+There has been no independent human verification. We make no
+priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{P3}
+A.~R.~Pullagurla,
+\emph{Bodies of constant width in $\R^3$ can be illuminated by
+four directions}, preprint, 3 December 2026,
+\href{https://doi.org/10.5281/zenodo.24763919}{Zenodo 24763919}, p.~1.
+
+\bibitem{P4}
+A.~R.~Pullagurla,
+\emph{Every four-dimensional convex body of constant width has
+X-ray number four and illumination number at most eight
+(computer-assisted)}, preprint, 4 December 2026,
+\href{https://doi.org/10.5281/zenodo.24805997}{Zenodo 24805997}, p.~2.
+
+\bibitem{WZ}
+S.~Wu and L.~Zhang,
+\emph{Illumination of three-dimensional bodies of constant width by
+four directions}, preprint, 11 December 2026,
+\href{https://arxiv.org/abs/2612.18165v1}{arXiv:2612.18165v1}.
+
+\bibitem{X}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, preprint, 14 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}, p.~1.
+\end{thebibliography}
+\end{document}
